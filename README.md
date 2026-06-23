@@ -1,7 +1,4 @@
-<<<<<<< HEAD
-=======
-[README.md](https://github.com/user-attachments/files/28835365/README.md)
->>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
+
 # README - SISTEMA DE GESTIÓN Y CLASIFICACIÓN DE CARRERAS DEPORTIVAS
 
 ============================================================
