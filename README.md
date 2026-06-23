@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+[README.md](https://github.com/user-attachments/files/28835365/README.md)
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 # README - SISTEMA DE GESTIÓN Y CLASIFICACIÓN DE CARRERAS DEPORTIVAS
 
 ============================================================
@@ -104,9 +108,15 @@ Estados disponibles:
 
 * INSCRIPTO
 * LLEGÓ
+<<<<<<< HEAD
 * NO INICIÓ
 * NO FINALIZÓ
 * DESCALIFICADO
+=======
+* DNS
+* DNF
+* DSQ
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 * SIN TIEMPO
 * CORREGIDO
 
@@ -193,8 +203,15 @@ Según el alcance definido para el MVP:
 2. Instalar las dependencias requeridas (ejecutar_windows.bat).
 3. Ejecutar la aplicación.
 
+<<<<<<< HEAD
 pip install Tkinter openpyxl reportlab
 
+=======
+
+pip install Tkinter openpyxl reportlab
+
+
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 9. INSTRUCCIONES DE EJECUCIÓN
 ============================================================
@@ -206,6 +223,7 @@ pip install Tkinter openpyxl reportlab
 10. ESTRUCTURA DEL REPOSITORIO
 ============================================================
 
+<<<<<<< HEAD
 Cronometrajev2/
 ├── cronometraje/
 │   ├── __pycache__/
@@ -224,10 +242,16 @@ Cronometrajev2/
 ├── data/
 │   └── x.txt
 │   
+=======
+proyecto/
+
+│
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ├── docs/
 │   ├── ALCANCE_MVP.md
 │   ├── MANUAL_USUARIO.md
 │   └── MODELOS_DATOS.md
+<<<<<<< HEAD
 │   
 ├── exports/
 │   └── x.txt
@@ -249,6 +273,14 @@ Cronometrajev2/
 ├── ejecutar_windows.bat
 ├── main.py
 └── requirements.txt
+=======
+│
+├── README.md
+│
+└── src/
+
+(Ajustar según la estructura real del repositorio)
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 
 ============================================================
 11. CREACIÓN DE BASE DE DATOS
@@ -382,7 +414,30 @@ Distancia: 12K
 Categoría: 30 - 34 años
 
 ============================================================
+<<<<<<< HEAD
 13. MEJORAS FUTURAS
+=======
+13. CAPTURAS DE PANTALLA
+============================================================
+
+Agregar capturas de:
+
+* Pantalla principal.
+* Gestión de carreras.
+* Gestión de corredores.
+* Inscripciones.
+* Registro de llegadas.
+* Resultados.
+* Podios.
+* Exportación de reportes.
+
+
+
+![Pantalla Principal](docs/img/principal.png)
+
+============================================================
+14. MEJORAS FUTURAS
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 
 * Cronometraje en tiempo real.
@@ -394,7 +449,11 @@ Categoría: 30 - 34 años
 * Dashboard de métricas y rendimiento.
 
 ============================================================
+<<<<<<< HEAD
 14. VIDEO DEMOSTRATIVO
+=======
+15. VIDEO DEMOSTRATIVO
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 
 Enlace al video de presentación:
@@ -402,7 +461,11 @@ Enlace al video de presentación:
 https://youtu.be/QurkFpIYpmc
 
 ============================================================
+<<<<<<< HEAD
 15. FLUJO GENERAL DEL SISTEMA
+=======
+16. FLUJO GENERAL DEL SISTEMA
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 
 Carrera
@@ -424,7 +487,11 @@ Podios
 Exportación de Reportes
 
 ============================================================
+<<<<<<< HEAD
 16. ESTADOS DEL SISTEMA
+=======
+17. ESTADOS DEL SISTEMA
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 
 ESTADOS DE CARRERA
@@ -439,9 +506,15 @@ ESTADOS DE INSCRIPCIÓN
 
 * INSCRIPTO
 * LLEGÓ
+<<<<<<< HEAD
 * NO INICIÓ
 * NO FINALIZÓ
 * DESCALIFICADO
+=======
+* DNS (No largó)
+* DNF (No finalizó)
+* DSQ (Descalificado)
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 * SIN TIEMPO
 * CORREGIDO
 
@@ -449,13 +522,21 @@ ESTADOS DE INSCRIPCIÓN
 
 TIPOS DE REGISTRO
 
+<<<<<<< HEAD
 * AUTOMÁTICO
+=======
+* AUTOMATICO
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 * MANUAL
 * QR
 * CORREGIDO
 
 ============================================================
+<<<<<<< HEAD
 17. CATEGORÍAS ETARIAS
+=======
+18. CATEGORÍAS ETARIAS
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 
 * 16 - 19 años
@@ -475,7 +556,11 @@ Las categorías se asignan automáticamente según la edad
 del corredor en la fecha de realización de la carrera.
 
 ============================================================
+<<<<<<< HEAD
 18. DISTANCIAS DISPONIBLES
+=======
+19. DISTANCIAS DISPONIBLES
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 
 * 6K
@@ -483,20 +568,29 @@ del corredor en la fecha de realización de la carrera.
 * 18K
 
 ============================================================
+<<<<<<< HEAD
 19. CRÉDITOS
+=======
+20. CRÉDITOS
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 ============================================================
 
 Materia:
 Ingeniería de Software
 
 Institución:
+<<<<<<< HEAD
 UNSAdA
+=======
+[UNSAdA]
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 
 Año:
 2026
 
 Autores:
 
+<<<<<<< HEAD
 * Deleglise, Luca Agustin.
 * Di Palma, Valentina.
 * Paccapelo, Braian.
@@ -504,3 +598,12 @@ Autores:
 * Rosset, Luciano Valentin.
 * Tapia Deleglise, Mateo Gabino.
 * Vazquez Camelis, Alejo.
+=======
+* Deleglise, Luca Agustin
+* Di Palma, Valentina
+* Paccapelo, Braian
+* Lepiscopo, Fernando
+* Rosset, Luciano Valentin
+* Tapia Deleglise, Mateo Gabino
+* Vazquez Camelis, Alejo
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3

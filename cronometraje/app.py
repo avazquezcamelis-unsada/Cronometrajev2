@@ -236,12 +236,20 @@ class CronometrajeApp(tk.Tk):
         self.refresh_all()
 
     def seed_demo(self):
+<<<<<<< HEAD
         if not messagebox.askyesno("Datos de prueba", "Se cargarán 5 carreras de prueba con 250 corredores cada una: 4 finalizadas y 1 lista para iniciar. ¿Continuar?"):
+=======
+        if not messagebox.askyesno("Datos de prueba", "Se cargará una carrera de prueba FINALIZADA con 100 corredores y 100 llegadas. ¿Continuar?"):
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
             return
         try:
             self.active_race_id = self.db.seed_demo_data()
             self.refresh_all()
+<<<<<<< HEAD
             messagebox.showinfo("Datos de prueba", "Datos de prueba cargados: 5 carreras, 250 corredores por carrera. Quedó abierta la carrera lista para iniciar en la muestra.")
+=======
+            messagebox.showinfo("Datos de prueba", "Carrera finalizada de prueba cargada: 100 corredores y 100 llegadas")
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
         except Exception as exc:
             messagebox.showerror("Error", str(exc))
 

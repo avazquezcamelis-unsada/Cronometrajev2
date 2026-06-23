@@ -93,6 +93,7 @@ class Database:
             """
         )
         self.conn.commit()
+<<<<<<< HEAD
         self.migrate_status_values()
 
     def migrate_status_values(self) -> None:
@@ -109,6 +110,8 @@ class Database:
                     "UPDATE inscripciones SET estado=? WHERE estado=?",
                     (new_state, old_state),
                 )
+=======
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 
     def close(self) -> None:
         self.conn.close()
@@ -210,7 +213,11 @@ class Database:
                 UPDATE inscripciones
                 SET estado='SIN TIEMPO'
                 WHERE id_carrera=?
+<<<<<<< HEAD
                   AND estado NOT IN ('NO INICIO','NO FINALIZO','DESCALIFICADO','LLEGO','CORREGIDO')
+=======
+                  AND estado NOT IN ('DNS','DNF','DSQ','LLEGÓ','CORREGIDO')
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
                   AND id_inscripcion NOT IN (SELECT id_inscripcion FROM llegadas)
                 """,
                 (id_carrera,),
@@ -416,7 +423,11 @@ class Database:
                 (id_inscripcion, tiempo_llegada, now_iso(), tipo_registro, observacion),
             )
             self.conn.execute(
+<<<<<<< HEAD
                 "UPDATE inscripciones SET estado='LLEGO' WHERE id_inscripcion=?",
+=======
+                "UPDATE inscripciones SET estado='LLEGÓ' WHERE id_inscripcion=?",
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
                 (id_inscripcion,),
             )
             return int(cur.lastrowid)
@@ -442,7 +453,11 @@ class Database:
                     """,
                     (id_inscripcion, tiempo, now_iso(), tiempo, observacion),
                 )
+<<<<<<< HEAD
                 self.conn.execute("UPDATE inscripciones SET estado='LLEGO' WHERE id_inscripcion=?", (id_inscripcion,))
+=======
+                self.conn.execute("UPDATE inscripciones SET estado='LLEGÓ' WHERE id_inscripcion=?", (id_inscripcion,))
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 
     def delete_arrival(self, id_llegada: int) -> None:
         row = self._one("SELECT id_inscripcion FROM llegadas WHERE id_llegada=?", (id_llegada,))
@@ -507,38 +522,73 @@ class Database:
         self.conn.commit()
 
     def seed_demo_data(self) -> int:
+<<<<<<< HEAD
         """Carga 5 carreras de prueba con 250 corredores cada una.
 
         Se crean 4 carreras finalizadas, con llegadas suficientes para probar
         resultados y podios por distancia, sexo y categoría. La quinta carrera
         queda creada, sin iniciar, para usarla durante una muestra en vivo.
         """
+=======
+        """Carga una carrera de prueba ya finalizada con 100 corredores y 100 llegadas.
+
+        Esta muestra sirve para probar reportes, clasificaciones, podios por distancia,
+        sexo y categorías sin tener que tipear manualmente las llegadas durante la demo.
+        """
+        race_id = self.create_race(
+            "Cronos Cross Trail 2026",
+            "10/11/2026",
+            "Arrecifes, Buenos Aires",
+            ["6K", "12K", "18K"],
+        )
+
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
         apellidos = [
             "Lepiscopo", "Gomez", "Perez", "Diaz", "Rossi", "Sosa", "Fernandez", "Martinez",
             "Rodriguez", "Lopez", "Garcia", "Sanchez", "Romero", "Torres", "Alvarez", "Ruiz",
             "Acosta", "Benitez", "Molina", "Herrera", "Castro", "Silva", "Vega", "Suarez",
             "Morales", "Nunez", "Ortiz", "Medina", "Arias", "Paz", "Correa", "Rivas",
+<<<<<<< HEAD
             "Mansilla", "Quiroga", "Cabrera", "Dominguez", "Pereyra", "Navarro", "Farias", "Campos",
+=======
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
         ]
         nombres_m = [
             "Fernando", "Marcos", "Pablo", "Juan", "Lucas", "Martin", "Nicolas", "Diego",
             "Sebastian", "Matias", "Ezequiel", "Agustin", "Tomas", "Joaquin", "Carlos", "Miguel",
+<<<<<<< HEAD
             "Hernan", "Federico", "Leonardo", "Maximiliano", "Bruno", "Santiago", "Facundo", "Ramiro",
+=======
+            "Hernan", "Federico", "Leonardo", "Maximiliano",
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
         ]
         nombres_f = [
             "Laura", "Carla", "Andrea", "Sofia", "Valentina", "Camila", "Lucia", "Martina",
             "Florencia", "Natalia", "Rocio", "Julieta", "Paula", "Gabriela", "Veronica", "Cecilia",
+<<<<<<< HEAD
             "Mariana", "Romina", "Daniela", "Patricia", "Micaela", "Agustina", "Malena", "Victoria",
+=======
+            "Mariana", "Romina", "Daniela", "Patricia",
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
         ]
         ciudades = [
             "Arrecifes", "Pergamino", "Salto", "Rojas", "Capitan Sarmiento", "San Antonio de Areco",
             "Carmen de Areco", "Baradero", "San Pedro", "Chacabuco", "Junin", "Ramallo",
+<<<<<<< HEAD
             "Colon", "San Nicolas", "Mercedes", "Lujan",
         ]
         teams = ["Cronos", "Libre", "Team Norte", "Trail", "Runners", "Atletismo Areco", "Sin Team", "Bomberos Running"]
         distancias = ["6K", "12K", "18K"]
         talles = ["XS", "S", "M", "L", "XL", "XXL", ""]
 
+=======
+        ]
+        teams = ["Cronos", "Libre", "Team Norte", "Trail", "Runners", "Atletismo Areco", "Sin Team"]
+        distancias = ["6K", "12K", "18K"]
+        talles = ["XS", "S", "M", "L", "XL", "XXL", ""]
+
+        # Fechas elegidas para cubrir todas las categorías al día 10/11/2026.
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
         fechas_por_categoria = [
             "15/06/2010",  # 16 años -> 16-19
             "20/04/2006",  # 20 años -> 20-24
@@ -554,6 +604,7 @@ class Database:
             "10/10/1952",  # 74 años -> 70 y mas
         ]
 
+<<<<<<< HEAD
         carreras = [
             {
                 "nombre": "Cross Arrecifes 2026 - Finalizada",
@@ -694,6 +745,84 @@ class Database:
         if demo_race_to_open is None:
             raise RuntimeError("No se pudo crear la carrera de muestra")
         return demo_race_to_open
+=======
+        inicio_dt = datetime(2026, 11, 10, 9, 0, 0)
+        fin_dt = inicio_dt + timedelta(hours=3, minutes=10)
+        self.conn.execute(
+            "UPDATE carreras SET estado='Iniciada', hora_inicio=?, hora_fin=NULL WHERE id_carrera=?",
+            (inicio_dt.isoformat(timespec="seconds"), race_id),
+        )
+        self.conn.commit()
+
+        for i in range(1, 101):
+            sexo = "M" if i % 2 else "F"
+            nombre = nombres_m[(i - 1) % len(nombres_m)] if sexo == "M" else nombres_f[(i - 1) % len(nombres_f)]
+            apellido = apellidos[(i - 1) % len(apellidos)]
+            dni = str(29000000 + i)
+            ciudad = ciudades[(i - 1) % len(ciudades)]
+            fecha_nacimiento = fechas_por_categoria[(i - 1) % len(fechas_por_categoria)]
+            team = teams[(i - 1) % len(teams)]
+            distancia = distancias[(i - 1) % len(distancias)]
+            numero = f"{i:03d}"
+            talle = talles[(i - 1) % len(talles)]
+
+            id_inscripcion = self.create_or_enroll_runner(
+                race_id,
+                dni,
+                apellido,
+                nombre,
+                sexo,
+                ciudad,
+                fecha_nacimiento,
+                team,
+                distancia,
+                numero,
+                talle,
+            )
+
+            # Tiempos variados y realistas por distancia para probar clasificaciones.
+            if distancia == "6K":
+                base_seconds = 22 * 60
+                variation = (i * 73) % (34 * 60)
+            elif distancia == "12K":
+                base_seconds = 45 * 60
+                variation = (i * 91) % (52 * 60)
+            else:
+                base_seconds = 72 * 60
+                variation = (i * 113) % (78 * 60)
+            tiempo = float(base_seconds + variation)
+            hora_registro = (inicio_dt + timedelta(seconds=tiempo)).isoformat(timespec="seconds")
+
+            tipo_registro = "QR" if i % 3 == 0 else "AUTOMATICO"
+            tiempo_manual = None
+            observacion = ""
+            estado = "LLEGÓ"
+            if i % 17 == 0:
+                tipo_registro = "CORREGIDO"
+                tiempo_manual = tiempo
+                observacion = "Tiempo corregido en datos de prueba"
+                estado = "CORREGIDO"
+
+            with self.conn:
+                self.conn.execute(
+                    """
+                    INSERT INTO llegadas(id_inscripcion, tiempo_llegada, hora_registro, tipo_registro, tiempo_manual, observacion)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (id_inscripcion, tiempo, hora_registro, tipo_registro, tiempo_manual, observacion),
+                )
+                self.conn.execute(
+                    "UPDATE inscripciones SET estado=? WHERE id_inscripcion=?",
+                    (estado, id_inscripcion),
+                )
+
+        self.conn.execute(
+            "UPDATE carreras SET estado='Finalizada', hora_fin=? WHERE id_carrera=?",
+            (fin_dt.isoformat(timespec="seconds"), race_id),
+        )
+        self.conn.commit()
+        return race_id
+>>>>>>> 542dfe708da06065e717f1fab521afcd091e92e3
 
 
 def row_to_runner_display(row: sqlite3.Row) -> tuple:
